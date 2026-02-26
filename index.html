@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IAM Architecture Project</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin: 20px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.box {
+    background: #1e293b;
+    padding: 15px;
+    margin: 15px;
+    border-radius: 10px;
+    width: 200px;
+}
+
+.server {
+    background: #ef4444;
+    font-weight: bold;
+}
+
+.service {
+    background: #2563eb;
+}
+
+.actor {
+    background: #22c55e;
+}
+
+.connection {
+    width: 2px;
+    height: 40px;
+    background: white;
+    margin: auto;
+}
+
+.small {
+    font-size: 12px;
+    color: #ccc;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🔐 Identity & Access Management Architecture</h1>
+
+<div class="container">
+
+    <!-- LEFT ACTORS -->
+    <div>
+        <div class="box actor">👤 Private Customer</div>
+        <div class="connection"></div>
+        <div class="box actor">🤝 Business Partner</div>
+    </div>
+
+    <!-- CENTER SYSTEM -->
+    <div>
+        <div class="box server">🖥️ IAM Server</div>
+
+        <div class="connection"></div>
+
+        <div class="box service">🔐 Authentication Service</div>
+
+        <div class="connection"></div>
+
+        <div class="box service">📂 Directory Server</div>
+
+        <div class="connection"></div>
+
+        <div class="box service">📊 Policies / Rules Engine</div>
+    </div>
+
+    <!-- RIGHT ACTORS -->
+    <div>
+        <div class="box actor">👨‍💼 Employee</div>
+        <div class="connection"></div>
+        <div class="box actor">🛡️ IT Security Manager</div>
+        <div class="connection"></div>
+        <div class="box actor">👩‍💼 Human Resources</div>
+        <div class="connection"></div>
+        <div class="box actor">⚙️ Administration</div>
+    </div>
+
+</div>
+
+<hr style="margin:40px;">
+
+<h2>🔍 IAM Functional Modules</h2>
+
+<div class="container">
+
+    <div class="box">
+        <h3>Authentication</h3>
+        <p class="small">Username + Password + OTP</p>
+    </div>
+
+    <div class="box">
+        <h3>Authorization</h3>
+        <p class="small">Role-Based Access Control</p>
+    </div>
+
+    <div class="box">
+        <h3>Provisioning</h3>
+        <p class="small">User Creation & Role Assignment</p>
+    </div>
+
+    <div class="box">
+        <h3>Auditing</h3>
+        <p class="small">Logs & Monitoring</p>
+    </div>
+
+</div>
+
+<hr style="margin:40px;">
+
+<h2>🚀 IAM Simulation</h2>
+
+<div class="box">
+    <input type="text" id="user" placeholder="Username"><br><br>
+    <input type="password" id="pass" placeholder="Password"><br><br>
+    <button onclick="login()">Login</button>
+    <p id="msg"></p>
+</div>
+
+<script>
+function login() {
+    let u = document.getElementById("user").value;
+    let p = document.getElementById("pass").value;
+
+    if (u === "dhaaranesh" && p === "cyber@123") {
+        document.getElementById("msg").innerHTML =
+        "✅ Authenticated<br>🔐 Role: Admin<br>🔓 Access Granted";
+    } else {
+        document.getElementById("msg").innerHTML =
+        "❌ Access Denied";
+    }
+}
+</script>
+
+</body>
+</html>
